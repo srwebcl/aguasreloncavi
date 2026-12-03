@@ -9,22 +9,22 @@ const purificationSteps = [
     icon: Droplets,
     title: 'Ósmosis Inversa',
     description: 'Múltiples etapas de filtración que remueven metales pesados, sarro e impurezas a nivel molecular.',
-    image: '/images/servicios/tratamiento-bombas-dosificadoras.jpg',
+    image: '/images/proceso/osmosis-inversa.jpg',
     position: 'center',
   },
   {
     icon: ShieldCheck,
     title: 'Libre de Sodio',
     description: 'Procesamos el agua para que sea 100% libre de sodio. Ideal para proteger tu corazón y el de tu familia.',
-    image: '/images/hero1.jpeg',
-    position: 'center 30%',
+    image: '/images/proceso/libre-de-sodio.jpg',
+    position: 'center',
   },
   {
     icon: Truck,
     title: 'Reparto Express',
     description: 'Camiones en ruta constante por todo Puerto Montt para que nunca te falte agua pura en casa.',
-    image: '/images/truck1.jpeg',
-    position: 'center 40%',
+    image: '/images/proceso/reparto-express.jpg',
+    position: 'center bottom',
   },
 ];
 
