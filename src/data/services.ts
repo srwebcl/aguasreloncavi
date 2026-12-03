@@ -1,15 +1,24 @@
 import type { LucideIcon } from 'lucide-react';
 import { Droplets, Gauge, Drill, Network, Waves } from 'lucide-react';
 
+export type GalleryItem = { src?: string; caption: string; ratio?: number };
+
 export type Service = {
   slug: string;
   title: string;
   shortTitle: string;
   icon: LucideIcon;
-  /** Foto principal del servicio. Si falta, se muestra un visual de marca. */
-  heroImage?: string;
-  /** Espacios para fotos de trabajos realizados (src opcional, caption orienta qué foto va). */
-  gallery: { src?: string; caption: string }[];
+  /**
+   * Foto de fondo del hero (a pantalla completa). `position` es el object-position que mantiene
+   * el equipo a la vista al recortarse en móvil (p. ej. '65% center'). Si falta, se muestra un fondo de marca.
+   */
+  heroImage?: { src: string; position?: string };
+  /**
+   * Fotos de trabajos realizados. El caption se usa como texto alternativo (no se muestra).
+   * `ratio` (ancho/alto, por defecto 16/9) permite mostrar la foto completa sin recortarla.
+   * La galería se adapta a la cantidad de fotos con src; sin fotos muestra espacios de marca.
+   */
+  gallery: GalleryItem[];
   summary: string;
   description: string[];
   benefits: { title: string; description: string }[];
@@ -22,10 +31,10 @@ export const services: Service[] = [
     title: 'Tratamiento de agua potable',
     shortTitle: 'Tratamiento de agua',
     icon: Droplets,
+    heroImage: { src: '/images/servicios/tratamiento-tecnico-dosificadores.jpg', position: '74% center' },
     gallery: [
-      { caption: 'Sistema de tratamiento instalado' },
-      { caption: 'Análisis de parámetros del agua' },
-      { caption: 'Equipo de remoción de hierro y manganeso' },
+      { src: '/images/servicios/tratamiento-instalacion-dosificadora.jpg', caption: 'Técnico instalando bombas dosificadoras de cloro y regulador de pH', ratio: 16 / 9 },
+      { src: '/images/servicios/tratamiento-bombas-dosificadoras.jpg', caption: 'Bombas dosificadoras en sala de tratamiento de agua', ratio: 16 / 9 },
     ],
     summary: 'Diagnóstico y tratamiento de tu fuente de agua: eliminamos sedimentos, hierro, manganeso, turbiedad y corregimos pH y dureza para un agua segura y de excelente sabor.',
     description: [
@@ -45,10 +54,10 @@ export const services: Service[] = [
     title: 'Instalación de Filtros en Presión',
     shortTitle: 'Filtros en presión',
     icon: Gauge,
+    heroImage: { src: '/images/servicios/filtro-presion-instalacion-rural.jpg', position: '68% center' },
     gallery: [
-      { caption: 'Filtro en presión instalado en vivienda' },
-      { caption: 'Recarga de arena y carbón activado' },
-      { caption: 'Válvula y by-pass de mantención' },
+      { src: '/images/servicios/filtro-presion-mantencion.jpg', caption: 'Revisión técnica y mantención del filtro en presión', ratio: 16 / 9 },
+      { src: '/images/servicios/filtro-presion-equipo.jpg', caption: 'Filtro en presión con válvulas, manómetros y visor de carga', ratio: 1 },
     ],
     summary: 'Suministro e instalación de filtros presurizados para agua filtrada en toda tu casa, más el cambio de cargas filtrantes cuando tu equipo pierde rendimiento.',
     description: [
@@ -68,10 +77,11 @@ export const services: Service[] = [
     title: 'Mantención pozos profundos',
     shortTitle: 'Pozos profundos',
     icon: Drill,
+    heroImage: { src: '/images/servicios/pozo-mantencion-tecnico.jpg', position: '78% center' },
     gallery: [
-      { caption: 'Inspección de pozo profundo' },
-      { caption: 'Revisión de bomba sumergible' },
-      { caption: 'Tablero eléctrico y presurización' },
+      { src: '/images/servicios/pozo-revision-valvulas.jpg', caption: 'Revisión de válvulas y manómetro en la salida de un pozo profundo', ratio: 16 / 9 },
+      { src: '/images/servicios/pozo-prueba-caudal.jpg', caption: 'Prueba de caudal y limpieza de pozo profundo', ratio: 16 / 9 },
+      { src: '/images/servicios/pozo-caseta-impulsion.jpg', caption: 'Mantención de línea de impulsión y caseta de control del pozo', ratio: 16 / 9 },
     ],
     summary: 'Mantención preventiva y correctiva de pozos profundos, bombas sumergibles y sistemas de impulsión.',
     description: [
@@ -91,10 +101,9 @@ export const services: Service[] = [
     title: 'Instalación red de agua potable',
     shortTitle: 'Red de agua potable',
     icon: Network,
+    heroImage: { src: '/images/servicios/red-agua-estanques-lago.jpg', position: '62% center' },
     gallery: [
-      { caption: 'Tendido de matriz de agua potable' },
-      { caption: 'Estanque de acumulación' },
-      { caption: 'Prueba de presión de la red' },
+      { src: '/images/servicios/red-agua-sala-bombas.jpg', caption: 'Estanques de acumulación, filtro, bombas y estanque hidroneumático bajo cobertizo', ratio: 1671 / 941 },
     ],
     summary: 'Diseño e instalación de redes de agua potable para viviendas, parcelas y proyectos, desde la fuente hasta la llave.',
     description: [
@@ -114,10 +123,10 @@ export const services: Service[] = [
     title: 'Instalación de sistemas presurizados',
     shortTitle: 'Sistemas presurizados',
     icon: Waves,
+    heroImage: { src: '/images/servicios/sistema-presurizado-sala-bombas.jpg', position: '55% center' },
     gallery: [
-      { caption: 'Bomba presurizadora y estanque hidroneumático' },
-      { caption: 'Sala de bombas instalada' },
-      { caption: 'Tablero de control y presostato' },
+      { src: '/images/servicios/sistema-presurizado-mantencion.jpg', caption: 'Mantención de sistema presurizado con bombas verticales', ratio: 16 / 9 },
+      { src: '/images/servicios/sistema-presurizado-equipo.jpg', caption: 'Equipo presurizador con tablero de control y estanque hidroneumático', ratio: 1 },
     ],
     summary: 'Instalación de bombas presurizadoras y estanques hidroneumáticos para tener presión constante en todas las llaves, duchas y artefactos.',
     description: [
@@ -133,6 +142,11 @@ export const services: Service[] = [
     steps: ['Evaluación de presión y consumo', 'Selección de bomba y estanque', 'Instalación y conexión eléctrica', 'Calibración y prueba de funcionamiento'],
   },
 ];
+
+/** Foto para tarjetas (home): la del hero o, si no hay, la primera de la galería. */
+export function getServiceCardImage(service: Service): string | undefined {
+  return service.heroImage?.src ?? service.gallery.find((item) => item.src)?.src;
+}
 
 export function getServiceBySlug(slug: string): Service | undefined {
   return services.find((s) => s.slug === slug);

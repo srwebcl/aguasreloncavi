@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { services } from '@/data/services';
+import { services, getServiceCardImage } from '@/data/services';
 import { Reveal } from '@/components/ui/Reveal';
 import { ImageSlot } from '@/components/ui/ImageSlot';
 
@@ -36,7 +36,7 @@ export function ServicesSection() {
               >
                 <div className="relative">
                   <ImageSlot
-                    src={service.heroImage}
+                    src={getServiceCardImage(service)}
                     alt={service.title}
                     icon={service.icon}
                     sizes="(max-width: 768px) 100vw, 50vw"

@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, CheckCircle2, ChevronRight, Clock, MapPin, MessageCircle, ShieldCheck } from 'lucide-react';
-import { services, getServiceBySlug } from '@/data/services';
+import Image from 'next/image';
+import { ArrowRight, CheckCircle2, ChevronRight, ClipboardCheck, Clock, MapPin, MessageCircle, ShieldCheck } from 'lucide-react';
+import { services, getServiceBySlug, getServiceCardImage } from '@/data/services';
 import { generateServiceWhatsAppLink } from '@/utils/whatsapp';
 import { Reveal } from '@/components/ui/Reveal';
-import { ImageSlot } from '@/components/ui/ImageSlot';
 import { ServiceContactSection } from '@/components/ui/ServiceContactSection';
+import { ServiceGallery } from '@/components/ui/ServiceGallery';
+import { ServiceImageCard } from '@/components/ui/ServiceImageCard';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,6 +32,7 @@ const trustPoints = [
   { icon: Clock, label: 'Respuesta en 24 h hábiles' },
   { icon: MapPin, label: 'Puerto Montt y alrededores' },
   { icon: ShieldCheck, label: 'Trabajos con garantía' },
+  { icon: ClipboardCheck, label: 'Visita técnica y diagnóstico sin compromiso' },
 ];
 
 export default async function ServicePage({ params }: Props) {
@@ -38,82 +41,84 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound();
 
   const whatsappLink = generateServiceWhatsAppLink(service.title);
-  const otherServices = services.filter((s) => s.slug !== service.slug).slice(0, 3);
+  // Otros servicios: primero los que tienen foto, para que las tarjetas luzcan su imagen de fondo
+  const otherServices = services
+    .filter((s) => s.slug !== service.slug)
+    .sort((a, b) => Number(Boolean(getServiceCardImage(b))) - Number(Boolean(getServiceCardImage(a))))
+    .slice(0, 3);
   const titleWords = service.title.split(' ');
+  const hero = service.heroImage;
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative bg-[#F8FAFC] pt-8 pb-16 md:pt-12 md:pb-24 overflow-hidden">
-        <div className="absolute -top-32 right-0 w-[700px] h-[700px] rounded-full bg-[#38BDF8]/10 blur-3xl pointer-events-none" />
+      {/* Hero: la foto es el fondo a pantalla completa; el texto va sobre un degradado oscuro */}
+      <section className="relative isolate overflow-hidden bg-[#0B1626] text-white min-h-[calc(100svh-72px)] lg:min-h-[min(820px,calc(100svh-80px))] flex flex-col">
+        {hero ? (
+          <Image
+            src={hero.src}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="-z-20 object-cover scale-[1.02] animate-hero-zoom"
+            style={{ objectPosition: hero.position ?? 'center' }}
+          />
+        ) : (
+          <div className="absolute inset-0 -z-20 bg-gradient-to-br from-[#003B73] via-[#0369A1] to-[#0EA5E9]" />
+        )}
+        {/* Móvil: oscurece de abajo hacia arriba; escritorio: de izquierda a derecha */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0B1626] via-[#0B1626]/80 via-45% to-[#0B1626]/10 lg:bg-gradient-to-r lg:from-[#0B1626]/95 lg:via-[#0B1626]/75 lg:via-50% lg:to-[#0B1626]/5" />
+        <div className="absolute inset-x-0 top-0 h-32 -z-10 bg-gradient-to-b from-[#0B1626]/50 to-transparent" />
 
-        <div className="container mx-auto px-4 max-w-6xl relative z-10">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm font-medium text-gray-500 mb-10 md:mb-14">
-            <Link href="/" className="hover:text-[#0284C7] transition-colors">Inicio</Link>
-            <ChevronRight className="w-4 h-4" />
-            <Link href="/#servicios" className="hover:text-[#0284C7] transition-colors">Servicios</Link>
-            <ChevronRight className="w-4 h-4" />
-            <span className="text-[#0F172A] truncate">{service.shortTitle}</span>
+        <div className="container mx-auto px-4 max-w-6xl flex-1 flex flex-col pt-5 pb-8 lg:pt-7 lg:pb-14">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-white/60">
+            <Link href="/" className="hover:text-white transition-colors">Inicio</Link>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <Link href="/#servicios" className="hover:text-white transition-colors">Servicios</Link>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <span className="text-white/90 truncate">{service.shortTitle}</span>
           </nav>
 
-          <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 items-center">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white border border-gray-200 pl-1.5 pr-4 py-1.5 text-sm font-bold text-[#0F172A] shadow-sm mb-8 opacity-0 animate-fade-in-up">
-                <span className="w-8 h-8 rounded-full bg-[#0284C7] text-white flex items-center justify-center">
-                  <service.icon className="w-4 h-4" />
+          <div className="flex-1 flex flex-col justify-end lg:justify-center max-w-2xl pt-10">
+            <h1
+              className="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-6xl xl:text-[4.25rem] leading-[1.04] tracking-[-0.03em] text-balance mb-4 lg:mb-6"
+              aria-label={service.title}
+            >
+              {titleWords.map((word, i) => (
+                <span key={i} aria-hidden="true" className="inline-block opacity-0 animate-fade-in-up mr-[0.22em]" style={{ animationDelay: `${100 + i * 60}ms` }}>
+                  {word}
                 </span>
-                Servicio técnico
-              </span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-black text-[#0F172A] leading-[1.08] tracking-tight mb-6" aria-label={service.title}>
-                {titleWords.map((word, i) => (
-                  <span key={i} aria-hidden="true" className="inline-block opacity-0 animate-fade-in-up mr-[0.25em]" style={{ animationDelay: `${100 + i * 60}ms` }}>
-                    {word}
-                  </span>
-                ))}
-              </h1>
-              <p className="text-lg md:text-xl text-gray-600 leading-relaxed mb-10 max-w-xl opacity-0 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
-                {service.summary}
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 mb-10 opacity-0 animate-fade-in-up" style={{ animationDelay: '500ms' }}>
-                <a
-                  href="#contacto"
-                  className="group inline-flex items-center justify-center gap-2 bg-[#0F172A] text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-[#0284C7] transition-colors shadow-lg"
-                >
-                  Solicitar cotización <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </a>
-                <a
-                  href={whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-white text-[#0F172A] border-2 border-gray-200 px-8 py-4 rounded-full font-bold text-lg hover:border-[#25D366] hover:text-[#1DA851] transition-colors"
-                >
-                  <MessageCircle className="w-5 h-5" /> WhatsApp
-                </a>
-              </div>
-              <ul className="flex flex-wrap gap-x-6 gap-y-3 opacity-0 animate-fade-in-up" style={{ animationDelay: '600ms' }}>
-                {trustPoints.map((point) => (
-                  <li key={point.label} className="flex items-center gap-2 text-sm font-semibold text-gray-600">
-                    <point.icon className="w-4 h-4 text-[#0284C7]" /> {point.label}
-                  </li>
-                ))}
-              </ul>
+              ))}
+            </h1>
+
+            <p className="text-[15px] sm:text-lg lg:text-xl font-light text-white/80 leading-relaxed mb-6 lg:mb-9 max-w-xl opacity-0 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
+              {service.summary}
+            </p>
+
+            <div className="flex gap-3 sm:gap-4 mb-6 lg:mb-10 opacity-0 animate-fade-in-up" style={{ animationDelay: '500ms' }}>
+              <a
+                href="#contacto"
+                className="group flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-white text-[#0B1626] px-5 sm:px-8 py-3 sm:py-4 rounded-full font-semibold sm:text-lg hover:bg-[#E0F2FE] transition-colors shadow-[0_10px_30px_rgba(0,0,0,0.25)] whitespace-nowrap"
+              >
+                <span>Cotizar<span className="hidden sm:inline"> servicio</span></span> <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </a>
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md text-white border border-white/30 px-5 sm:px-8 py-3 sm:py-4 rounded-full font-semibold sm:text-lg hover:bg-white/20 hover:border-white/50 transition-colors"
+              >
+                <MessageCircle className="w-5 h-5" /> WhatsApp
+              </a>
             </div>
 
-            <div className="relative opacity-0 animate-fade-in-up" style={{ animationDelay: '250ms' }}>
-              <ImageSlot
-                src={service.heroImage}
-                alt={service.title}
-                icon={service.icon}
-                caption="Foto principal del servicio"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
-                className="aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] rounded-[2rem] shadow-[0_30px_80px_rgba(15,23,42,0.18)]"
-              />
-              <div className="absolute -bottom-6 left-6 right-6 sm:left-auto sm:-left-6 sm:right-auto sm:max-w-xs rounded-2xl bg-white/80 backdrop-blur-xl border border-white shadow-[0_20px_50px_rgba(15,23,42,0.15)] p-5">
-                <div className="text-xs font-bold uppercase tracking-widest text-[#0284C7] mb-1">Evaluación</div>
-                <div className="font-display font-bold text-[#0F172A] leading-snug">Visita técnica y diagnóstico sin compromiso</div>
-              </div>
-            </div>
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-3 pt-5 lg:pt-6 border-t border-white/15 max-w-xl opacity-0 animate-fade-in-up" style={{ animationDelay: '600ms' }}>
+              {trustPoints.map((point) => (
+                <li key={point.label} className="flex items-center gap-2.5 text-xs sm:text-sm font-normal text-white/75">
+                  <point.icon className="w-4 h-4 shrink-0 text-[#7DD3FC]" strokeWidth={1.75} /> {point.label}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -151,40 +156,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* Galería */}
-      <section className="pb-20 md:pb-28 bg-white">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <Reveal className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-10">
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-[#0F172A]">Nuestro trabajo</h2>
-            <p className="text-gray-500">Proyectos realizados en la Región de Los Lagos.</p>
-          </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-4 md:h-[520px]">
-            {service.gallery.map((item, index) => (
-              <Reveal
-                key={item.caption}
-                delay={index * 100}
-                className={index === 0 ? 'md:col-span-2 md:row-span-2' : ''}
-              >
-                <figure className="group relative h-full min-h-[240px] rounded-3xl overflow-hidden">
-                  <ImageSlot
-                    src={item.src}
-                    alt={item.caption}
-                    icon={service.icon}
-                    caption={item.caption}
-                    sizes={index === 0 ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, 33vw'}
-                    className="absolute inset-0"
-                    imageClassName="group-hover:scale-105 transition-transform duration-700"
-                  />
-                  {item.src && (
-                    <figcaption className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/70 to-transparent text-white font-semibold">
-                      {item.caption}
-                    </figcaption>
-                  )}
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceGallery items={service.gallery} icon={service.icon} />
 
       {/* Beneficios */}
       <section className="py-20 md:py-28 bg-[#F8FAFC]">
@@ -213,22 +185,19 @@ export default async function ServicePage({ params }: Props) {
       <ServiceContactSection serviceTitle={service.title} title={`Cotiza: ${service.shortTitle.toLowerCase()}`} />
 
       {/* Otros servicios */}
-      <section className="py-20 bg-white">
+      <section className="py-20 md:py-28 bg-[#F8FAFC]">
         <div className="container mx-auto px-4 max-w-6xl">
-          <h2 className="text-2xl md:text-3xl font-display font-bold text-[#0F172A] mb-8">Otros servicios</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {otherServices.map((other) => (
-              <Link
-                key={other.slug}
-                href={`/servicios/${other.slug}`}
-                className="group flex items-center gap-4 rounded-2xl border border-gray-100 p-5 hover:border-[#38BDF8]/50 hover:shadow-[0_10px_30px_rgba(2,132,199,0.1)] transition-all"
-              >
-                <span className="w-12 h-12 shrink-0 rounded-xl bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center group-hover:bg-[#0284C7] group-hover:text-white transition-colors">
-                  <other.icon className="w-6 h-6" />
-                </span>
-                <span className="font-bold text-[#0F172A] flex-1 leading-snug">{other.shortTitle}</span>
-                <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-[#0284C7] group-hover:translate-x-1 transition-all" />
-              </Link>
+          <Reveal className="flex items-end justify-between gap-4 mb-10 md:mb-12">
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-[#0F172A]">Otros servicios</h2>
+            <Link href="/#servicios" className="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-[#0284C7] hover:text-[#0F172A] transition-colors">
+              Ver todos <ArrowRight className="w-4 h-4" />
+            </Link>
+          </Reveal>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-8">
+            {otherServices.map((other, index) => (
+              <Reveal key={other.slug} delay={index * 100}>
+                <ServiceImageCard service={other} />
+              </Reveal>
             ))}
           </div>
         </div>

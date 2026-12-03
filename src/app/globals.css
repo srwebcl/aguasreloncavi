@@ -62,6 +62,15 @@ body {
   animation: fade-in-up 1s ease-out forwards;
 }
 
+/* Acercamiento lento de la foto de fondo del hero de servicios */
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1.02); }
+}
+.animate-hero-zoom {
+  animation: hero-zoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes marquee-vertical {
   from { transform: translateY(0); }
   to { transform: translateY(calc(-50% - 1rem)); } /* Adjust for gap */
@@ -119,6 +128,7 @@ body {
   .animate-bounce,
   .animate-float-soft,
   .animate-fade-in-up,
+  .animate-hero-zoom,
   .animate-marquee-vertical { animation: none !important; }
   .animate-fade-in-up { opacity: 1 !important; }
   html { scroll-behavior: auto; }
