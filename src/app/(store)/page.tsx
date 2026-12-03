@@ -4,6 +4,30 @@ import { Droplets, ShieldCheck, Truck, Star } from 'lucide-react';
 import { OrderWizard } from '@/components/ui/OrderWizard';
 import { ServicesSection } from '@/components/ui/ServicesSection';
 
+const purificationSteps = [
+  {
+    icon: Droplets,
+    title: 'Ósmosis Inversa',
+    description: 'Múltiples etapas de filtración que remueven metales pesados, sarro e impurezas a nivel molecular.',
+    image: '/images/servicios/tratamiento-bombas-dosificadoras.jpg',
+    position: 'center',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Libre de Sodio',
+    description: 'Procesamos el agua para que sea 100% libre de sodio. Ideal para proteger tu corazón y el de tu familia.',
+    image: '/images/hero1.jpeg',
+    position: 'center 30%',
+  },
+  {
+    icon: Truck,
+    title: 'Reparto Express',
+    description: 'Camiones en ruta constante por todo Puerto Montt para que nunca te falte agua pura en casa.',
+    image: '/images/truck1.jpeg',
+    position: 'center 40%',
+  },
+];
+
 export default function Home() {
   return (
     <>
@@ -79,32 +103,28 @@ export default function Home() {
           </div>
           
           <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 hide-scrollbar">
-            {/* Carousel Item 1 */}
-            <div className="snap-start shrink-0 w-[85vw] md:w-[400px] bg-white/10 backdrop-blur-md p-10 rounded-[2rem] border border-white/10 hover:bg-white/15 transition-colors">
-              <div className="w-16 h-16 bg-[#0284C7] rounded-2xl flex items-center justify-center shadow-lg text-white mb-8">
-                <Droplets className="w-8 h-8" />
+            {purificationSteps.map((step) => (
+              <div
+                key={step.title}
+                className="group relative isolate snap-start shrink-0 w-[85vw] md:w-[400px] min-h-[440px] flex flex-col justify-end overflow-hidden p-8 md:p-10 rounded-[2rem] border border-white/10 bg-[#0B1626] shadow-[0_30px_60px_rgba(0,0,0,0.35)]"
+              >
+                <Image
+                  src={step.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 85vw, 400px"
+                  className="-z-20 object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
+                  style={{ objectPosition: step.position }}
+                />
+                {/* Velo: oscuro abajo para el texto, la foto respira arriba */}
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0B1626] via-[#0B1626]/80 via-45% to-[#0B3A66]/25" />
+                <div className="w-14 h-14 bg-[#0284C7] rounded-2xl flex items-center justify-center shadow-lg text-white mb-6">
+                  <step.icon className="w-7 h-7" />
+                </div>
+                <h3 className="text-2xl font-display font-bold mb-3">{step.title}</h3>
+                <p className="text-gray-200 text-lg leading-relaxed">{step.description}</p>
               </div>
-              <h3 className="text-2xl font-display font-bold mb-4">Ósmosis Inversa</h3>
-              <p className="text-gray-300 text-lg">Múltiples etapas de filtración que remueven metales pesados, sarro e impurezas a nivel molecular.</p>
-            </div>
-            
-            {/* Carousel Item 2 */}
-            <div className="snap-start shrink-0 w-[85vw] md:w-[400px] bg-white/10 backdrop-blur-md p-10 rounded-[2rem] border border-white/10 hover:bg-white/15 transition-colors">
-              <div className="w-16 h-16 bg-[#0284C7] rounded-2xl flex items-center justify-center shadow-lg text-white mb-8">
-                <ShieldCheck className="w-8 h-8" />
-              </div>
-              <h3 className="text-2xl font-display font-bold mb-4">Libre de Sodio</h3>
-              <p className="text-gray-300 text-lg">Procesamos el agua para que sea 100% libre de sodio. Ideal para proteger tu corazón y el de tu familia.</p>
-            </div>
-            
-            {/* Carousel Item 3 */}
-            <div className="snap-start shrink-0 w-[85vw] md:w-[400px] bg-white/10 backdrop-blur-md p-10 rounded-[2rem] border border-white/10 hover:bg-white/15 transition-colors">
-              <div className="w-16 h-16 bg-[#0284C7] rounded-2xl flex items-center justify-center shadow-lg text-white mb-8">
-                <Truck className="w-8 h-8" />
-              </div>
-              <h3 className="text-2xl font-display font-bold mb-4">Reparto Express</h3>
-              <p className="text-gray-300 text-lg">Camiones en ruta constante por todo Puerto Montt para que nunca te falte agua pura en casa.</p>
-            </div>
+            ))}
           </div>
         </div>
       </section>

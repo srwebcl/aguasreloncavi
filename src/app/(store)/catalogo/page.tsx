@@ -16,17 +16,18 @@ export default function CatalogoPage() {
   return (
     <>
       <PageHero
+        compact
         eyebrow="Catálogo"
         breadcrumb="Catálogo"
         title={<>Agua purificada, <span className="text-[#0284C7]">a tu medida.</span></>}
         description="Recargas y packs listos para tu hogar u oficina, con reparto a domicilio en todo Puerto Montt."
       >
-        <div className="flex flex-wrap gap-2">
+        <div className="flex gap-2 overflow-x-auto snap-x scroll-px-4 hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible">
           {catalogCategories.map((category) => (
             <a
               key={category}
               href={`#${category}`}
-              className="inline-flex items-center rounded-full bg-white border border-gray-200 px-4 py-2 text-sm font-semibold text-[#0F172A] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors"
+              className="shrink-0 snap-start whitespace-nowrap inline-flex items-center rounded-full bg-white border border-gray-200 px-4 py-2 text-sm font-semibold text-[#0F172A] hover:border-[#0284C7] hover:text-[#0284C7] transition-colors"
             >
               {categoryLabels[category].title}
             </a>
@@ -34,8 +35,8 @@ export default function CatalogoPage() {
         </div>
       </PageHero>
 
-      <section className="py-16 md:py-24 bg-white">
-        <div className="container mx-auto px-4 max-w-6xl space-y-20">
+      <section className="pt-10 pb-16 md:pt-14 md:pb-24 bg-white">
+        <div className="container mx-auto px-4 max-w-6xl space-y-16 md:space-y-20">
           {catalogCategories.map((category) => {
             const products = catalog.filter((p) => p.category === category);
             return (
