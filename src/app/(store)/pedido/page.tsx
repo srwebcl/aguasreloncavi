@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Clock, ShieldCheck, Truck } from 'lucide-react';
+import { ShieldCheck, Truck } from 'lucide-react';
 import { OrderWizard } from '@/components/ui/OrderWizard';
 import { PageHero } from '@/components/ui/PageHero';
 
@@ -10,7 +10,6 @@ export const metadata: Metadata = {
 
 const highlights = [
   { icon: Truck, label: 'Reparto en todo Puerto Montt' },
-  { icon: Clock, label: 'Pide hoy, recíbelo hoy' },
   { icon: ShieldCheck, label: 'Agua libre de sodio' },
 ];
 

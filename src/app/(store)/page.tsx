@@ -49,7 +49,7 @@ export default function Home() {
           </h1>
           
           <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto font-medium drop-shadow-md opacity-0 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
-            Pide hoy, recíbelo hoy. Botellones de 10 y 20 litros libres de sodio con un servicio express en el que puedes confiar.
+            Botellones de 10 y 20 litros libres de sodio con un servicio express en el que puedes confiar.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mt-8 opacity-0 animate-fade-in-up" style={{ animationDelay: '450ms' }}>
